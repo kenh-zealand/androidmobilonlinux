@@ -1,0 +1,11 @@
+.android/
+.avd/
+.tools/
+.venv*/
+*.log
+*.pem
+*.key
+*.jks
+*.keystore
+.env
+__pycache__/

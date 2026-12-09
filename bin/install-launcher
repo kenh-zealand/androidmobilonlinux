@@ -1,0 +1,23 @@
+#!/usr/bin/env python3
+"""Install a launcher for this checkout into the current user's application menu."""
+from pathlib import Path
+import os
+import sys
+
+root = Path(__file__).resolve().parent.parent
+start = root / 'bin' / 'start-emulator'
+if not start.is_file():
+    sys.exit('Start script not found.')
+# Desktop Entry Exec uses double-quoted arguments and doubles literal percent signs.
+path = str(start).replace('%', '%%')
+if '\n' in path or '\r' in path:
+    sys.exit('The project path must not contain a newline.')
+quoted = '"' + ''.join('\\' + c if c in '\\"`$' else c for c in path) + '"'
+applications = Path(os.environ.get('XDG_DATA_HOME') or Path.home() / '.local/share') / 'applications'
+applications.mkdir(parents=True, exist_ok=True)
+entry = applications / 'androidmobilonlinux.desktop'
+entry.write_text('[Desktop Entry]\nType=Application\nName=Android-emulator\n'
+                 'Comment=Start Android with Google Play\nExec=' + quoted + '\n'
+                 'Icon=phone\nTerminal=false\nCategories=Development;System;Emulator;\n'
+                 'StartupNotify=false\n', encoding='utf-8')
+print('Installed:', entry)

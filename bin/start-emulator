@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+set -euo pipefail
+project_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
+export ANDROID_HOME="$project_dir/.tools/android-sdk"
+export ANDROID_USER_HOME="$project_dir/.android"
+export ANDROID_AVD_HOME="$project_dir/.avd"
+exec "$ANDROID_HOME/emulator/emulator" -avd MiFitness_Phone -gpu host
