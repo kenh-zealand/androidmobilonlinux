@@ -24,10 +24,10 @@ export ANDROID_USER_HOME="$PWD/.android"
 export ANDROID_AVD_HOME="$PWD/.avd"
 mkdir -p "$ANDROID_HOME" "$ANDROID_USER_HOME" "$ANDROID_AVD_HOME"
 sdkmanager --sdk_root="$ANDROID_HOME" 'cmdline-tools;latest' 'emulator' 'platform-tools' 'system-images;android-34;google_apis_playstore;x86_64'
-"$ANDROID_HOME/cmdline-tools/latest/bin/avdmanager" create avd -n MiFitness_Phone -k 'system-images;android-34;google_apis_playstore;x86_64' -d pixel_7
+"$ANDROID_HOME/cmdline-tools/latest/bin/avdmanager" create avd -n Android_Phone -k 'system-images;android-34;google_apis_playstore;x86_64' -d pixel_7
 ```
 
-For at bruge computerens tastatur i Android skal du lukke emulatoren og sætte `hw.keyboard = yes` i `.avd/MiFitness_Phone.avd/config.ini`. Klik derefter i et tekstfelt i emulatoren.
+For at bruge computerens tastatur i Android skal du lukke emulatoren og sætte `hw.keyboard = yes` i `.avd/Android_Phone.avd/config.ini`. Klik derefter i et tekstfelt i emulatoren.
 
 Start med `bin/start-emulator`. Scriptet bruger hardwaregrafik (`-gpu host`); hvis grafikdriveren ikke virker, kan du starte emulatoren manuelt med `-gpu swiftshader_indirect`. Opret en genvej i brugerens programmenu med `bin/install-launcher`. Flyttes projektmappen, skal genvejen installeres igen. Den normale genvej tilslutter **ikke** fysisk Bluetooth.
 
