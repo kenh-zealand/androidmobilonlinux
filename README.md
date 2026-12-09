@@ -4,9 +4,9 @@ Et eksperimentelt projekt om at bruge en Android-telefonemulator på Linux og un
 
 ## Status og begrænsninger
 
-**Parring af Xiaomi Watch 2 med Mi Fitness er endnu ikke gennemført eller dokumenteret.** Løsningen er eksperimentel og ikke en færdig erstatning for en telefon. Bumble beskriver broen til en fysisk controller som avanceret og muligvis ikke officielt understøttet. Google Play, Google-konto, Mi Fitness, enhedens firmware og en controller kan hver især sætte yderligere begrænsninger.
+**Xiaomi Watch 2 er parret med Mi Fitness i emulatoren:** Brugeren bekræftede, at opsætningen lykkedes efter nulstilling af uret. Løsningen er eksperimentel og ikke en generelt verificeret erstatning for en telefon; vedvarende synkronisering er ikke separat testet. Bumble beskriver broen til en fysisk controller som avanceret og muligvis ikke officielt understøttet. Google Play, Google-konto, Mi Fitness, enhedens firmware og en controller kan hver især sætte yderligere begrænsninger.
 
-I en test på Debian 13, GNOME/Wayland, en Intel Bluetooth 4.2-controller og Android Emulator 37.3.10 med et Android 14 Google Play-aftryk lykkedes følgende: Bumble 0.0.236 kunne udføre en passiv BLE-scanning, og Android-emulatorens Bluetooth-stak udvekslede HCI-kommandoer med den fysiske controller via Bumble. Controller-informationsværktøjet afsluttede dog med en segmenteringsfejl. Der er ikke dokumenteret scanning af selve uret, parring eller synkronisering.
+I en test på Debian 13, GNOME/Wayland, en Intel Bluetooth 4.2-controller og Android Emulator 37.3.10 med et Android 14 Google Play-aftryk lykkedes følgende: Bumble 0.0.236 kunne udføre en passiv BLE-scanning, og Android-emulatorens Bluetooth-stak udvekslede HCI-kommandoer med den fysiske controller via Bumble. Controller-informationsværktøjet afsluttede dog med en segmenteringsfejl. Efterfølgende bekræftede brugeren, at parringen lykkedes efter nulstilling af uret. Det er en enkelt brugertest; længerevarende synkronisering er ikke separat undersøgt.
 
 ## Forudsætninger
 
@@ -43,7 +43,7 @@ python3 -m venv .venv-bumble
 
 Følg [Bumbles Linux-vejledning](https://google.github.io/bumble/platforms/linux.html) for at frigive den **korrekte** controller og give begrænset, midlertidig adgang. En controller kan ikke samtidig betjene værtens Bluetooth-enheder normalt; hav en anden mus og et tastatur klar. Brug ikke generelle adgangsrettigheder til alle USB-enheder, og kontrollér enhedens identitet, da bus- og enhedsnumre kan ændre sig. Gendan både controllerens tilstand og eventuelle midlertidige rettigheder efter testen. Pas på med fabriksnulstilling af et allerede parret ur: det kan slette data.
 
-Bumbles [Android-vejledning](https://google.github.io/bumble/platforms/android.html) viser HCI-broen og emulatorens `-packet-streamer-endpoint`. Kontrollér, at broen kun er tilgængelig lokalt; eksponér den ikke på et offentligt netværk. Vejledningen er et udgangspunkt for test, ikke en bekræftet opskrift på parring af dette ur. Hvis en fysisk controller forbindes efter Android er startet, kan det kræve genstart eller genaktivering af Android Bluetooth.
+Bumbles [Android-vejledning](https://google.github.io/bumble/platforms/android.html) viser HCI-broen og emulatorens `-packet-streamer-endpoint`. Kontrollér, at broen kun er tilgængelig lokalt; eksponér den ikke på et offentligt netværk. Vejledningen er et udgangspunkt for test, et udgangspunkt for en eksperimentel opsætning; resultatet kan variere mellem enheder og versioner. Hvis en fysisk controller forbindes efter Android er startet, kan det kræve genstart eller genaktivering af Android Bluetooth.
 
 ## Privatliv og sikkerhed
 
